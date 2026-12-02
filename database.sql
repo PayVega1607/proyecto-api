@@ -1,0 +1,31 @@
+CREATE DATABASE IF NOT EXISTS catalogo_musica;
+USE catalogo_musica;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    rol VARCHAR(20) NOT NULL DEFAULT 'usuario'
+);
+
+CREATE TABLE IF NOT EXISTS albumes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    artista VARCHAR(100) NOT NULL,
+    genero VARCHAR(50) NOT NULL,
+    anio INT NOT NULL,
+    portada VARCHAR(255) NULL
+);
+
+CREATE TABLE IF NOT EXISTS canciones (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    album_id INT NOT NULL,
+    numero INT NOT NULL,
+    titulo VARCHAR(150) NOT NULL,
+    featuring VARCHAR(150) NULL,
+    FOREIGN KEY (album_id) REFERENCES albumes(id) ON DELETE CASCADE
+);
+
+
+
+
